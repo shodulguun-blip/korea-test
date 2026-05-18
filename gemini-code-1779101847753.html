@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Солонгос Аяллын Гарын Авлага</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1A237E">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #1E1E1E; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+        .app-container { width: 100%; max-width: 450px; background-color: #262626; border-radius: 24px; border: 1px solid #333; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        .header { background-color: #1A237E; padding: 24px; }
+        .header h3 { color: #8C9EFF; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+        .header h1 { font-size: 26px; font-weight: bold; margin-bottom: 4px; }
+        .header p { color: #B0BEC5; font-size: 14px; }
+        .content { padding: 20px; }
+        .section-title { color: #888; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-bottom: 15px; }
+        .menu-item { display: flex; align-items: center; background-color: #323232; padding: 16px; border-radius: 14px; border: 1px solid #444; margin-bottom: 12px; cursor: pointer; transition: background 0.2s; }
+        .menu-item:active { background-color: #424242; }
+        .icon-box { width: 40px; height: 40px; border-radius: 8px; border: 2px solid var(--clr); background-color: rgba(255,255,255,0.03); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--clr); margin-right: 15px; flex-shrink: 0; }
+        .menu-text { flex-grow: 1; }
+        .menu-text h4 { font-size: 16px; font-weight: bold; margin-bottom: 2px; }
+        .menu-text p { color: #999; font-size: 13px; }
+        .arrow { color: #666; font-size: 20px; }
+        .footer-text { text-align: center; color: #777; font-size: 13px; padding-bottom: 20px; }
+        
+        /* Дэлгэрэнгүй мэдээлэл харуулах офлайн хуудас */
+        .detail-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #1E1E1E; padding: 20px; z-index: 100; overflow-y: auto; }
+        .back-btn { background: #1A237E; border: none; color: white; padding: 10px 15px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-bottom: 20px; }
+        .detail-content { background: #262626; padding: 20px; border-radius: 16px; border: 1px solid #333; line-height: 1.6; font-size: 16px; white-space: pre-line; }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="main-menu">
+    <div class="header">
+        <h3>🇰🇷 Солонгос аяллын</h3>
+        <h1>Гарын авлага</h1>
+        <p>Монголчуудад зориулсан</p>
+    </div>
+    <div class="content">
+        <div class="section-title">Бүлгүүд</div>
+        
+        <div class="menu-item" style="--clr: #2196F3;" onclick="showDetail('Хил, нисэх буудал', '■ e-Arrival card бөглөх заавар:\nСолонгосын хилээр нэвтрэхэд хаяг, утасны дугаараа үнэн зөв бөглөх шаардлагатай.\n\n■ Хилийн түгээмэл асуултууд:\n- Та ямар зорилгоор ирсэн бэ? (여왔습니다 - Аяллаар)\n- Хаана байрлах вэ? (Байрлах зочид буудлын хаягаа үзүүлэх)')">
+            <div class="icon-box">🛃</div>
+            <div class="menu-text">
+                <h4>Хил, нисэх буудал</h4>
+                <p>e-Arrival card, хилийн асуулт</p>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
+        <div class="menu-item" style="--clr: #4CAF50;" onclick="showDetail('Тээвэр', '■ T-money карт:\nНисэх буудлын CU, GS25 дэлгүүрээс худалдаж аваад метроны буудал дээр бэлэн мөнгөөр цэнэглэнэ.\n\n■ Метро ба Галт тэрэг:\nAREX хурдан галт тэргээр Сөүл вокзал руу шууд очих боломжтой.')">
+            <div class="icon-box">🚌</div>
+            <div class="menu-text">
+                <h4>Тээвэр</h4>
+                <p>T-money, метро, такси</p>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
+        <div class="menu-item" style="--clr: #FF9800;" onclick="showDetail('Дэлгүүр, Outlet', '■ Tax Refund:\nДэлгүүрт худалдан авалт хийхдээ Тах Free гэж хэлээд паспортаа уншуулах эсвэл нисэх буудал дээр буцааж авна.\n\n■ Costco:\nГишүүнчлэлийн карт шаардлагатай бөгөөд зөвхөн бэлэн мөнгө эсвэл Hyundai картаар тооцоо хийдэг.')">
+            <div class="icon-box">🛒</div>
+            <div class="menu-text">
+                <h4>Дэлгүүр, Outlet</h4>
+                <p>Costco, Tax refund, Duty free</p>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
+        <div class="menu-item" style="--clr: #E91E63;" onclick="showDetail('Үзвэр, аялал', '■ Гол үзвэрүүд:\nМёндун, Хондэ, Сөүл цамхаг, Кёнбокүүн ордон зэрэг газруудын офлайн мэдээлэл.')">
+            <div class="icon-box">🏰</div>
+            <div class="menu-text">
+                <h4>Үзвэр, аялал</h4>
+                <p>Казино, К-рор, гол газрууд</p>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
+        <div class="menu-item" style="--clr: #F44336;" onclick="showDetail('Яаралтай дугаарууд', '■ Яаралтай тусламжийн утаснууд:\n- Цагдаа: 112\n- Түргэн тусламж: 119\n- Монгол Улсын Элчин сайдын яам: 02-794-1350\n- Орчуулгын нэгдсэн төв: 1345')">
+            <div class="icon-box">🚨</div>
+            <div class="menu-text">
+                <h4>Яаралтай дугаарууд</h4>
+                <p>Элчин, цагдаа, эмнэлэг</p>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+    </div>
+    <div class="footer-text">Бүлэг дарж дэлгэрэнгүй харна уу</div>
+</div>
+
+<div class="detail-page" id="detail-page">
+    <button class="back-btn" onclick="hideDetail()">← Буцах</button>
+    <h1 id="detail-title" style="margin-bottom: 15px;"></h1>
+    <div class="detail-content" id="detail-body"></div>
+</div>
+
+<script>
+    function showDetail(title, body) {
+        document.getElementById('detail-title').innerText = title;
+        document.getElementById('detail-body').innerText = body;
+        document.getElementById('detail-page').style.display = 'block';
+    }
+    function hideDetail() {
+        document.getElementById('detail-page').style.display = 'none';
+    }
+
+    // Service Worker бүртгэх (Офлайн ажиллуулах үндэс)
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('Service Worker Бүртгэгдлээ'));
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "Солонгос Аяллын Гарын Авлага",
+  "short_name": "KoreaGuide",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#1E1E1E",
+  "theme_color": "#1A237E",
+  "orientation": "portrait"
+}
